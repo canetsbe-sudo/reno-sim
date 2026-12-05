@@ -62,7 +62,7 @@ export const FINISHES: Finish[] = [
   { id: 'ctr-marble', category: 'counter', name: 'Marble', color: '#f1f0ee', accent: '#c9c9cc', cost: 420, labor: 2, tone: 'cool', styles: ['classic', 'modern', 'coastal'] },
   { id: 'ctr-concrete', category: 'counter', name: 'Concrete', color: '#a9a9a4', cost: 220, labor: 2, tone: 'cool', styles: ['modern'] },
   { id: 'ctr-terrazzo', category: 'counter', name: 'Terrazzo', color: '#e9e1d6', accent: '#d27b5a', pattern: 'speckle', cost: 300, labor: 2, tone: 'warm', styles: ['midcentury'] },
-  { id: 'ctr-teak', category: 'counter', name: 'Teak butcher block', color: '#a5683a', accent: '#8a552e', cost: 160, labor: 1, tone: 'warm', styles: ['midcentury'] },
+  { id: 'ctr-teak', category: 'counter', name: 'Teak butcher block', color: '#c98f45', accent: '#a56d33', cost: 160, labor: 1, tone: 'warm', styles: ['midcentury'] },
   { id: 'ctr-laminate', category: 'counter', name: 'Budget laminate', color: '#d9d3c7', cost: 50, labor: 1, tone: 'neutral', styles: ['modern'] },
   { id: 'ctr-old-formica', category: 'counter', name: 'Chipped formica', color: '#d6c48f', cost: 0, labor: 0, tone: 'warm', styles: [], old: true },
 
