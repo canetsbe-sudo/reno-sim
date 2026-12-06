@@ -383,6 +383,7 @@ export function counterTexture(f: Finish): HTMLCanvasElement {
       case 'ctr-marble':
         return marble(w, d, f.color, mix(f.accent ?? '#c9c9cc', 0, 0.3));
       case 'ctr-butcher':
+      case 'ctr-teak':
         return butcherBlock(w, d, f.color);
       case 'ctr-concrete':
         return concrete(w, d, f.color);
