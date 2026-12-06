@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEMO_COST, INSPECTION_COST, LABOR_RATE, ROOM_D, ROOM_W, SCENARIOS, STARTER_LAYOUT, issueById, itemById } from '../src/data';
+import { DEMO_COST, INSPECTION_COST, LABOR_RATE, OLD_WINDOWS, ROOM_D, ROOM_W, SCENARIOS, STARTER_LAYOUT, issueById, itemById } from '../src/data';
 import {
   backToDesign,
   buildDays,
@@ -206,6 +206,31 @@ describe('design', () => {
     const before = rate(s).stars;
     resolveIssue(s, 'dry-rot', 1);
     expect(rate(s).stars).toBe(before);
+  });
+
+  it('shows the walls tip for a sparse design with old walls', () => {
+    const s = newGame('grandma', 'budget', false, never);
+    // Sparse design with old walls and many other tips.
+    s.design.items = [];
+    s.design.floor = 'floor-old-carpet';
+    s.design.wall = 'wall-old-grime';
+    s.design.cabinet = 'cab-old-laminate';
+    s.design.counter = 'ctr-old-formica';
+    s.design.windows = OLD_WINDOWS.map((w) => ({ ...w, finish: 'win-old-alum' }));
+    s.design.lighting = 'light-old-flicker';
+    const r = rate(s);
+    // The walls tip should be included in the 4 returned.
+    expect(r.tips.some((t) => t.includes('walls still need finishing'))).toBe(true);
+  });
+
+  it('star ratings are unchanged by the fix', () => {
+    const s = newGame('grandma', 'budget', false, never);
+    clearRoom(s);
+    // A bare room with old finishes should still rate low.
+    expect(rate(s).stars).toBe(1);
+    // A complete, matching kitchen should still rate high.
+    niceKitchen(s);
+    expect(rate(s).stars).toBeGreaterThanOrEqual(4);
   });
 });
 

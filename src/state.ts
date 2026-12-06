@@ -431,6 +431,18 @@ export function rate(s: GameState): Rating {
   const kinds = d.items.map((p) => itemById(p.id));
   const has = (pred: (k: (typeof kinds)[number]) => boolean) => kinds.some(pred);
 
+  // Penalty tips first, so the priciest misses are never crowded out of the four shown.
+  for (const cat of ['floor', 'wall'] as const) {
+    if (finishById(d[cat]).old) {
+      pts -= 2;
+      tips.push(`The ${cat === 'floor' ? 'floor' : 'walls'} still need finishing.`);
+    }
+  }
+  if (d.items.some((p) => itemById(p.id).usesCabinet) && finishById(d.cabinet).old) {
+    pts -= 1;
+    tips.push('Pick a cabinet finish.');
+  }
+
   const missing = (['fridge', 'stove', 'sink'] as const).filter((e) => !has((k) => k.essential === e));
   if (missing.length === 0) {
     pts += 2;
@@ -490,17 +502,6 @@ export function rate(s: GameState): Rating {
   } else if (has((k) => k.kind === 'upgrade')) {
     pts += 0.5;
     good.push('A splurge that makes the room special.');
-  }
-
-  for (const cat of ['floor', 'wall'] as const) {
-    if (finishById(d[cat]).old) {
-      pts -= 2;
-      tips.push(`The ${cat === 'floor' ? 'floor' : 'walls'} still need finishing.`);
-    }
-  }
-  if (d.items.some((p) => itemById(p.id).usesCabinet) && finishById(d.cabinet).old) {
-    pts -= 1;
-    tips.push('Pick a cabinet finish.');
   }
 
   const sc = scenarioById(s.scenario);
